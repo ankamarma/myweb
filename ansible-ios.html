@@ -143,9 +143,7 @@
       <p>
         The automation process includes checking available flash storage, transferring IOS firmware images through SCP, configuring primary and fallback boot variables, reloading devices, and verifying the upgraded IOS versions.
       </p>
-      <div class="success">
-        <strong>Project Goal:</strong> Simplify Cisco IOS upgrades, reduce manual configuration, and improve consistency through Ansible automation.
-      </div>
+     
     </section>
 
     <section>
@@ -216,9 +214,9 @@
       <h3>Installation Commands</h3>
       <p>Install Ansible and the required Python packages:</p>
       <pre>
-pip install ansible==13.1.0
-pip install paramiko==4.0.0
-pip install scp==0.15.0
+pipx install ansible==13.1.0
+pipx install paramiko==4.0.0
+pipx install scp==0.15.0
       </pre>
 
       <p>Install the required Ansible collections:</p>
