@@ -259,56 +259,53 @@ cisco-upgrade/
          └── <a href="#box-vault" class="tree-link">vault.yml</a>
       </pre>
 
-<section>
+    <section id="screenshots">
       <h2>6. Project Evidence and Screenshots</h2>
+
       <p>
-        The following screenshots document the Ansible project structure and the different stages of the IOS upgrade process.
+        Click any image to view it in full size.
       </p>
-      <div class="evidence-grid">
-        <div class="evidence-card">
-          <img src="folder-files.PNG" alt="Ansible project folder structure">
-          <p>1. Project Folder Structure</p>
-          <span>
-            Shows the project files and organization of the Ansible IOS upgrade repository.
-          </span>
+
+      <div class="gallery">
+
+        <div class="gallery-item">
+          <img
+            src="ansible-ios/folder-files.PNG"
+            alt="Project Folder Structure"
+            onclick="openImage(this.src)"
+          >
+          <p>Project Folder Structure</p>
         </div>
-        <div class="evidence-card">
-          <img src="precheck image.PNG" alt="Ansible precheck execution">
-          <p>2. Flash Space Precheck</p>
-          <span>
-            Evidence of the pre-upgrade checks performed on the Cisco devices.
-          </span>
+
+        <div class="gallery-item">
+          <img
+            src="ansible-ios/precheck%20image.PNG"
+            alt="Flash Space Precheck"
+            onclick="openImage(this.src)"
+          >
+          <p>Flash Space Precheck</p>
         </div>
-        <div class="evidence-card">
-          <img src="transfer image to device.PNG" alt="IOS image transfer using Ansible">
-          <p>3. IOS Image Transfer</p>
-          <span>
-            Shows the firmware image transfer process using Ansible and SCP.
-          </span>
+
+        <div class="gallery-item">
+          <img
+            src="ansible-ios/transfer%20image%20to%20device.PNG"
+            alt="IOS Image Transfer"
+            onclick="openImage(this.src)"
+          >
+          <p>IOS Image Transfer</p>
         </div>
-        <div class="evidence-card">
-          <img src="sucessful-upgrade.PNG" alt="Successful Cisco IOS upgrade">
-          <p>4. Successful IOS Upgrade</p>
-          <span>
-            Evidence of the completed IOS upgrade and successful automation execution.
-          </span>
+
+        <div class="gallery-item">
+          <img
+            src="ansible-ios/sucessful-upgrade.PNG"
+            alt="Successful IOS Upgrade"
+            onclick="openImage(this.src)"
+          >
+          <p>Successful IOS Upgrade</p>
         </div>
+
       </div>
     </section>
-
-    <section>
-      <h2>7. Final Result</h2>
-      <p>
-        The project automates the Cisco IOS upgrade process for one Cisco Catalyst 2960S switch and one Cisco 2900 series router.
-      </p>
-      <ul>
-        <li>Automated flash storage checks.</li>
-        <li>Automated IOS image transfers using SCP.</li>
-        <li>Automated primary and fallback boot configuration.</li>
-        <li>Automated device reload workflow.</li>
-        <li>Automated IOS version verification.</li>
-      </ul>
-      <div class="success">
 
 
 
