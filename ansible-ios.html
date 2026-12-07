@@ -1,424 +1,230 @@
-
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cisco IOS Upgrade Project</title>
-
-    <style>
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: Arial, Helvetica, sans-serif;
-            background: #f4f7fb;
-            color: #333;
-            margin: 0;
-            line-height: 1.7;
-        }
-
-        header {
-            background: #12345a;
-            color: white;
-            padding: 40px 20px;
-            text-align: center;
-        }
-
-        header h1 {
-            margin: 0;
-            font-size: 30px;
-        }
-
-        header p {
-            color: #dce8f5;
-            margin-bottom: 0;
-        }
-
-        .container {
-            max-width: 1050px;
-            margin: 30px auto;
-            padding: 0 20px;
-        }
-
-        section {
-            background: white;
-            padding: 25px;
-            margin-bottom: 25px;
-            border-radius: 10px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-        }
-
-        h2 {
-            color: #12345a;
-            border-bottom: 2px solid #e5edf5;
-            padding-bottom: 10px;
-        }
-
-        h3 {
-            color: #245b8f;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 15px;
-        }
-
-        th, td {
-            border: 1px solid #dce3eb;
-            padding: 12px;
-            text-align: left;
-        }
-
-        th {
-            background: #eaf1f8;
-            color: #12345a;
-        }
-
-        code {
-            background: #edf1f5;
-            padding: 3px 6px;
-            border-radius: 4px;
-        }
-
-        pre {
-            background: #182433;
-            color: #e8f1fa;
-            padding: 16px;
-            border-radius: 7px;
-            overflow-x: auto;
-            font-size: 14px;
-        }
-
-        .note {
-            background: #eaf5ff;
-            border-left: 4px solid #2781c5;
-            padding: 15px;
-            margin: 15px 0;
-            border-radius: 5px;
-        }
-
-        .success {
-            background: #e9f8ef;
-            border-left: 4px solid #299b58;
-            padding: 15px;
-            border-radius: 5px;
-        }
-
-        .step {
-            margin-bottom: 25px;
-        }
-
-        .evidence-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 20px;
-        }
-
-        .evidence-card {
-            background: #f8fafc;
-            padding: 12px;
-            border: 1px solid #dce3eb;
-            border-radius: 8px;
-        }
-
-        .evidence-card img {
-            width: 100%;
-            height: auto;
-            border-radius: 5px;
-            margin-bottom: 10px;
-        }
-
-        .evidence-card p {
-            font-weight: bold;
-            color: #245b8f;
-        }
-
-        footer {
-            background: #12345a;
-            color: white;
-            text-align: center;
-            padding: 20px;
-            margin-top: 40px;
-        }
-
-        @media (max-width: 600px) {
-            header h1 {
-                font-size: 23px;
-            }
-
-            section {
-                padding: 17px;
-            }
-
-            table {
-                font-size: 13px;
-            }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cisco IOS Upgrade Project</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: Arial, Helvetica, sans-serif; background: #f4f7fb; color: #333; margin: 0; line-height: 1.7; }
+    header { background: #12345a; color: white; padding: 40px 20px; text-align: center; }
+    header h1 { margin: 0; font-size: 30px; }
+    header p { color: #dce8f5; margin-bottom: 0; }
+    .container { max-width: 1050px; margin: 30px auto; padding: 0 20px; }
+    section { background: white; padding: 25px; margin-bottom: 25px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+    h2 { color: #12345a; border-bottom: 2px solid #e5edf5; padding-bottom: 10px; }
+    h3 { color: #245b8f; }
+    table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+    th, td { border: 1px solid #dce3eb; padding: 12px; text-align: left; }
+    th { background: #eaf1f8; color: #12345a; }
+    code { background: #edf1f5; padding: 3px 6px; border-radius: 4px; }
+    pre { background: #182433; color: #e8f1fa; padding: 16px; border-radius: 7px; overflow-x: auto; font-size: 14px; }
+    .note { background: #eaf5ff; border-left: 4px solid #2781c5; padding: 15px; margin: 15px 0; border-radius: 5px; }
+    .success { background: #e9f8ef; border-left: 4px solid #299b58; padding: 15px; border-radius: 5px; }
+    .step { margin-bottom: 25px; }
+    .evidence-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+    .evidence-card { background: #f8fafc; padding: 12px; border: 1px solid #dce3eb; border-radius: 8px; }
+    .evidence-card img { width: 100%; height: auto; border-radius: 5px; margin-bottom: 10px; }
+    .evidence-card p { font-weight: bold; color: #245b8f; }
+    footer { background: #12345a; color: white; text-align: center; padding: 20px; margin-top: 40px; }
+    @media (max-width: 600px) {
+      header h1 { font-size: 23px; }
+      section { padding: 17px; }
+      table { font-size: 13px; }
+    }
+  </style>
 </head>
-
 <body>
 
-<header>
+  <header>
     <h1>Cisco IOS Upgrade Automation</h1>
     <p>Automating Cisco Switch and Router IOS Upgrades Using Ansible</p>
-</header>
+  </header>
 
-<div class="container">
+  <div class="container">
 
     <section>
-        <h2>1. Project Overview</h2>
-
-        <p>
-            This project demonstrates how to automate Cisco IOS software
-            upgrades on network devices using Ansible.
-        </p>
-
-        <p>
-            The automation process includes checking available flash storage,
-            transferring IOS firmware images through SCP, configuring primary
-            and fallback boot variables, reloading devices, and verifying
-            the upgraded IOS versions.
-        </p>
-
-        <div class="success">
-            <strong>Project Goal:</strong>
-            Simplify Cisco IOS upgrades, reduce manual configuration,
-            and improve consistency through Ansible automation.
-        </div>
+      <h2>1. Project Overview</h2>
+      <p>
+        This project demonstrates how to automate Cisco IOS software upgrades on network devices using Ansible.
+      </p>
+      <p>
+        The automation process includes checking available flash storage, transferring IOS firmware images through SCP, configuring primary and fallback boot variables, reloading devices, and verifying the upgraded IOS versions.
+      </p>
+      <div class="success">
+        <strong>Project Goal:</strong> Simplify Cisco IOS upgrades, reduce manual configuration, and improve consistency through Ansible automation.
+      </div>
     </section>
 
     <section>
-        <h2>2. Network Devices and IOS Versions</h2>
-
-        <table>
-            <tr>
-                <th>Device</th>
-                <th>IP Address</th>
-                <th>Current IOS</th>
-                <th>Target IOS</th>
-            </tr>
-
-            <tr>
-                <td>Switch2</td>
-                <td>192.168.20.20</td>
-                <td>12.2(53)SE1-C2960S</td>
-                <td>15.0.2-SE11</td>
-            </tr>
-
-            <tr>
-                <td>Router2</td>
-                <td>192.168.10.3</td>
-                <td>15.4(3)M5</td>
-                <td>15.5(3)M10</td>
-            </tr>
-        </table>
-
-        <h3>IOS Image Files</h3>
-
-        <ul>
-            <li>
-                <strong>Switch2:</strong>
-                c2960-lanbasek9-mz.150-2.SE11
-            </li>
-            <li>
-                <strong>Router2:</strong>
-                c2900-universalk9-mz.SPA.155-3.M10
-            </li>
-        </ul>
-
-        <div class="note">
-            <strong>Note:</strong> The target router image filename
-            corresponds to IOS 15.5(3)M10. Confirm the image and release
-            details before upgrading.
-        </div>
+      <h2>2. Network Devices and IOS Versions</h2>
+      <table>
+        <tr>
+          <th>Device</th>
+          <th>IP Address</th>
+          <th>Current IOS</th>
+          <th>Target IOS</th>
+        </tr>
+        <tr>
+          <td>Switch2</td>
+          <td>192.168.20.20</td>
+          <td>12.2(53)SE1-C2960S</td>
+          <td>15.0.2-SE11</td>
+        </tr>
+        <tr>
+          <td>Router2</td>
+          <td>192.168.10.3</td>
+          <td>15.4(3)M5</td>
+          <td>15.5(3)M10</td>
+        </tr>
+      </table>
     </section>
 
     <section>
-        <h2>3. Required Software and Dependencies</h2>
+      <h2>3. Required Software and Dependencies</h2>
+      <p>
+        The following software and Python packages are required to run the Ansible automation.
+      </p>
 
-        <p>
-            The following software and Python packages are required
-            to run the Ansible automation.
-        </p>
+      <h3>Ansible Collections</h3>
+      <table>
+        <tr>
+          <th>Collection</th>
+          <th>Version</th>
+          <th>Purpose</th>
+        </tr>
+        <tr>
+          <td>cisco.ios</td>
+          <td>11.1.1</td>
+          <td>Cisco IOS commands, configuration and facts.</td>
+        </tr>
+        <tr>
+          <td>ansible.netcommon</td>
+          <td>8.2.0</td>
+          <td>Network CLI connections and file transfer support.</td>
+        </tr>
+        <tr>
+          <td>ansible.utils</td>
+          <td>6.0.0</td>
+          <td>Network parsing and IP filtering utilities.</td>
+        </tr>
+      </table>
 
-        <h3>Ansible Collections</h3>
+      <h3>Python Packages</h3>
+      <table>
+        <tr>
+          <th>Package</th>
+          <th>Version</th>
+          <th>Purpose</th>
+        </tr>
+        <tr>
+          <td>ansible</td>
+          <td>13.1.0</td>
+          <td>Ansible automation platform.</td>
+        </tr>
+        <tr>
+          <td>ansible-core</td>
+          <td>2.20.1</td>
+          <td>Core Ansible execution engine.</td>
+        </tr>
+        <tr>
+          <td>paramiko</td>
+          <td>4.0.0</td>
+          <td>SSH connectivity.</td>
+        </tr>
+        <tr>
+          <td>scp</td>
+          <td>0.15.0</td>
+          <td>SCP file transfer support.</td>
+        </tr>
+      </table>
 
-        <table>
-            <tr>
-                <th>Collection</th>
-                <th>Version</th>
-                <th>Purpose</th>
-            </tr>
-            <tr>
-                <td>cisco.ios</td>
-                <td>11.1.1</td>
-                <td>Cisco IOS commands, configuration and facts.</td>
-            </tr>
-            <tr>
-                <td>ansible.netcommon</td>
-                <td>8.2.0</td>
-                <td>Network CLI connections and file transfer support.</td>
-            </tr>
-            <tr>
-                <td>ansible.utils</td>
-                <td>6.0.0</td>
-                <td>Network parsing and IP filtering utilities.</td>
-            </tr>
-        </table>
-
-        <h3>Python Packages</h3>
-
-        <table>
-            <tr>
-                <th>Package</th>
-                <th>Version</th>
-                <th>Purpose</th>
-            </tr>
-            <tr>
-                <td>ansible</td>
-                <td>13.1.0</td>
-                <td>Ansible automation platform.</td>
-            </tr>
-            <tr>
-                <td>ansible-core</td>
-                <td>2.20.1</td>
-                <td>Core Ansible execution engine.</td>
-            </tr>
-            <tr>
-                <td>paramiko</td>
-                <td>4.0.0</td>
-                <td>SSH connectivity.</td>
-            </tr>
-            <tr>
-                <td>scp</td>
-                <td>0.15.0</td>
-                <td>SCP file transfer support.</td>
-            </tr>
-        </table>
-
-        <h3>Installation Commands</h3>
-
-        <p>Install Ansible and the required Python packages:</p>
-
-        <pre>
+      <h3>Installation Commands</h3>
+      <p>Install Ansible and the required Python packages:</p>
+      <pre>
 pip install ansible==13.1.0
 pip install paramiko==4.0.0
 pip install scp==0.15.0
-        </pre>
+      </pre>
 
-        <p>Install the required Ansible collections:</p>
-
-        <pre>
+      <p>Install the required Ansible collections:</p>
+      <pre>
 ansible-galaxy collection install cisco.ios:==11.1.1
 ansible-galaxy collection install ansible.netcommon:==8.2.0
 ansible-galaxy collection install ansible.utils:==6.0.0
-        </pre>
+      </pre>
 
-        <p>Verify the installed packages:</p>
-
-        <pre>
+      <p>Verify the installed packages:</p>
+      <pre>
 pip list
 ansible --version
 ansible-galaxy collection list
-        </pre>
+      </pre>
     </section>
 
     <section>
-        <h2>4. Full IOS Upgrade Sequence</h2>
+      <h2>4. Full IOS Upgrade Sequence</h2>
+      <p>
+        The following steps describe the complete upgrade workflow for Switch2 and Router2.
+      </p>
 
+      <div class="step">
+        <h3>Step 1: Check Available Flash Space</h3>
         <p>
-            The following steps describe the complete upgrade workflow
-            for Switch2 and Router2.
+          Before transferring firmware images, check that both devices have enough available flash storage.
         </p>
-
-        <div class="step">
-            <h3>Step 1: Check Available Flash Space</h3>
-
-            <p>
-                Before transferring firmware images, check that both
-                devices have enough available flash storage.
-            </p>
-
-            <pre>
-ansible-playbook playbooks/precheck.yml --ask-vault-pass
-            </pre>
-
-            <div class="note">
-                <strong>Expected available storage:</strong>
-                <ul>
-                    <li>Switch2: Approximately 15 MB free on flash:</li>
-                    <li>Router2: Approximately 110 MB free on flash0:</li>
-                </ul>
-            </div>
-        </div>
-
-        <div class="step">
-            <h3>Step 2: Transfer IOS Images Using SCP</h3>
-
-            <p>
-                Transfer the new IOS firmware images from the Ansible
-                control machine to the Cisco devices using SCP.
-            </p>
-
-            <pre>
-ansible-playbook playbooks/transfer-image-to-device.yml --ask-vault-pass
-            </pre>
-
-            <p>
-                <strong>Estimated duration:</strong> 5–15 minutes,
-                depending on network speed and image size.
-            </p>
-        </div>
-
-        <div class="step">
-            <h3>Step 3: Configure Boot Variables and Reload</h3>
-
-            <p>
-                Configure the primary and fallback boot variables
-                to use the new IOS image. Then reload the devices
-                to complete the upgrade.
-            </p>
-
-            <pre>
-ansible-playbook playbooks/upgrade.yml --ask-vault-pass
-            </pre>
-        </div>
-
-        <div class="step">
-            <h3>Step 4: Verify the Upgraded IOS Versions</h3>
-
-            <p>
-                After the devices reload, verify that both devices
-                are running the expected IOS versions.
-            </p>
-
-            <pre>
-ansible-playbook playbooks/verify.yml --ask-vault-pass
-            </pre>
-
-            <div class="success">
-                <strong>Verification Goal:</strong>
-                Confirm that Switch2 and Router2 successfully booted
-                into their new IOS versions and that network access
-                and device connectivity are working correctly.
-            </div>
-        </div>
-    </section>
-
-    <section>
-        <h2>5. Project Folder Structure</h2>
-
-        <p>
-            The project is organized into separate playbooks,
-            firmware files, configuration files, and evidence screenshots.
-        </p>
-
         <pre>
+ansible-playbook playbooks/precheck.yml --ask-vault-pass
+        </pre>
+        <div class="note">
+          <strong>Expected available storage:</strong>
+          <ul>
+            <li>Switch2: Approximately 15 MB free on flash:</li>
+            <li>Router2: Approximately 110 MB free on flash0:</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="step">
+        <h3>Step 2: Transfer IOS Images Using SCP</h3>
+        <p>
+          Transfer the new IOS firmware images from the Ansible control machine to the Cisco devices using SCP.
+        </p>
+        <pre>
+ansible-playbook playbooks/transfer-image-to-device.yml --ask-vault-pass
+        </pre>
+        <p>
+          <strong>Estimated duration:</strong> 5–15 minutes, depending on network speed and image size.
+        </p>
+      </div>
+
+      <div class="step">
+        <h3>Step 3: Configure Boot Variables and Reload</h3>
+        <p>
+          Configure the primary and fallback boot variables to use the new IOS image. Then reload the devices to complete the upgrade.
+        </p>
+        <pre>
+ansible-playbook playbooks/upgrade.yml --ask-vault-pass
+        </pre>
+      </div>
+
+      <div class="step">
+        <h3>Step 4: Verify the Upgraded IOS Versions</h3>
+        <p>
+          After the devices reload, verify that both devices are running the expected IOS versions.
+        </p>
+        <pre>
+ansible-playbook playbooks/verify.yml --ask-vault-pass
+        </pre>
+      </div>
+    </section>
+
+    <section>
+      <h2>5. Project Folder Structure</h2>
+      <p>
+        The project is organized into separate playbooks, firmware files, configuration files, and evidence screenshots.
+      </p>
+      <pre>
 ansible-ios/
 │
 ├── playbooks/
@@ -429,101 +235,57 @@ ansible-ios/
 │
 ├── inventory/
 ├── group_vars/
-├── files/
-│
-├── folder-files.PNG
-├── precheck image.PNG
-├── transfer image to device.PNG
-├── sucessful-upgrade.PNG
-│
-└── index.html
-        </pre>
+└── files/
+      </pre>
     </section>
 
     <section>
-        <h2>6. Project Evidence and Screenshots</h2>
-
-        <p>
-            The following screenshots document the Ansible project
-            structure and the different stages of the IOS upgrade process.
-        </p>
-
-        <div class="evidence-grid">
-
-            <div class="evidence-card">
-                <img src="folder-files.PNG"
-                     alt="Ansible project folder structure">
-                <p>1. Project Folder Structure</p>
-                <span>
-                    Shows the project files and organization
-                    of the Ansible IOS upgrade repository.
-                </span>
-            </div>
-
-            <div class="evidence-card">
-                <img src="precheck image.PNG"
-                     alt="Ansible precheck execution">
-                <p>2. Flash Space Precheck</p>
-                <span>
-                    Evidence of the pre-upgrade checks
-                    performed on the Cisco devices.
-                </span>
-            </div>
-
-            <div class="evidence-card">
-                <img src="transfer image to device.PNG"
-                     alt="IOS image transfer using Ansible">
-                <p>3. IOS Image Transfer</p>
-                <span>
-                    Shows the firmware image transfer
-                    process using Ansible and SCP.
-                </span>
-            </div>
-
-            <div class="evidence-card">
-                <img src="sucessful-upgrade.PNG"
-                     alt="Successful Cisco IOS upgrade">
-                <p>4. Successful IOS Upgrade</p>
-                <span>
-                    Evidence of the completed IOS upgrade
-                    and successful automation execution.
-                </span>
-            </div>
-
+      <h2>6. Project Evidence and Screenshots</h2>
+      <p>
+        The following screenshots document the Ansible project structure and the different stages of the IOS upgrade process.
+      </p>
+      <div class="evidence-grid">
+        <div class="evidence-card">
+          <img src="folder-files.PNG" alt="Ansible project folder structure">
+          <p>1. Project Folder Structure</p>
+          <span>
+            Shows the project files and organization of the Ansible IOS upgrade repository.
+          </span>
         </div>
+        <div class="evidence-card">
+          <img src="precheck image.PNG" alt="Ansible precheck execution">
+          <p>2. Flash Space Precheck</p>
+          <span>
+            Evidence of the pre-upgrade checks performed on the Cisco devices.
+          </span>
+        </div>
+        <div class="evidence-card">
+          <img src="transfer image to device.PNG" alt="IOS image transfer using Ansible">
+          <p>3. IOS Image Transfer</p>
+          <span>
+            Shows the firmware image transfer process using Ansible and SCP.
+          </span>
+        </div>
+        <div class="evidence-card">
+          <img src="sucessful-upgrade.PNG" alt="Successful Cisco IOS upgrade">
+          <p>4. Successful IOS Upgrade</p>
+          <span>
+            Evidence of the completed IOS upgrade and successful automation execution.
+          </span>
+        </div>
+      </div>
     </section>
 
     <section>
-        <h2>7. Final Result</h2>
-
-        <p>
-            The project automates the Cisco IOS upgrade process
-            for one Cisco Catalyst 2960S switch and one Cisco
-            2900 series router.
-        </p>
-
-        <ul>
-            <li>Automated flash storage checks.</li>
-            <li>Automated IOS image transfers using SCP.</li>
-            <li>Automated primary and fallback boot configuration.</li>
-            <li>Automated device reload workflow.</li>
-            <li>Automated IOS version verification.</li>
-        </ul>
-
-        <div class="success">
-            <strong>Conclusion:</strong>
-            Ansible provides a consistent and repeatable way to
-            manage Cisco IOS upgrades, reducing manual work and
-            simplifying network maintenance.
-        </div>
-    </section>
-
-</div>
-
-<footer>
-    <p>Cisco IOS Upgrade Automation | Ansible Network Automation Project</p>
-    <p>Documentation and Upgrade Evidence</p>
-</footer>
-
-</body>
-</html>
+      <h2>7. Final Result</h2>
+      <p>
+        The project automates the Cisco IOS upgrade process for one Cisco Catalyst 2960S switch and one Cisco 2900 series router.
+      </p>
+      <ul>
+        <li>Automated flash storage checks.</li>
+        <li>Automated IOS image transfers using SCP.</li>
+        <li>Automated primary and fallback boot configuration.</li>
+        <li>Automated device reload workflow.</li>
+        <li>Automated IOS version verification.</li>
+      </ul>
+      <div class="success">
