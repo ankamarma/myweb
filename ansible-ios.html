@@ -246,22 +246,46 @@ ansible-playbook playbooks/verify.yml --ask-vault-pass
 cisco-upgrade/
 │
 ├── playbooks/
-│   ├── <a href="#box-precheck" class="tree-link">precheck.yml</a>
 │   ├── <a href="#box-test-connection" class="tree-link">test_connection.yml</a>
+│   ├── <a href="#box-precheck" class="tree-link">precheck.yml</a>
 │   ├── <a href="#box-transfer" class="tree-link">transfer-image-to-device.yml</a>
 │   ├── <a href="#box-upgrade" class="tree-link">upgrade.yml</a>
 │   └── <a href="#box-verify" class="tree-link">verify.yml</a>
 │
 ├── <a href="#box-inventory" class="tree-link">inventory/</a>
+        └── <a href="#box-hosts" class="tree-link">hosts.yml</a>
 ├── <a href="#box-group-vars" class="tree-link">group_vars/</a>
 └── images/
       </pre>
 
       <!-- Self-Contained Inline Configuration Boxes (Clicking on the box hides it instantly) -->
+      <a href="#close" id="box-test-connection" class="config-box">
+        <span class="close-hint-text">👆 Click anywhere inside this box to hide it</span>
+        <h3 style="margin-top: 0; color: #0366d6;">playbooks/test-connection</h3>
+        <pre><code>
+ ---
+- name: Test Cisco IOS connectivity
+  hosts: cisco_devices
+  gather_facts: false
+  strategy: free
+
+  tasks:
+    - name: Verify SSH and privilege access
+      cisco.ios.ios_command:
+        commands:
+          - show privilege
+      failed_when: "'15' not in priv_check.stdout[0]"
+      register: priv_check
+          
+        </code></pre>
+      </a>
+
       <a href="#close" id="box-precheck" class="config-box">
         <span class="close-hint-text">👆 Click anywhere inside this box to hide it</span>
         <h3 style="margin-top: 0; color: #0366d6;">playbooks/precheck.yml</h3>
-        <pre><code>---
+        <pre><code>
+ 
+---
 - name: Cisco pre-upgrade check
   hosts: all
   gather_facts: false
@@ -278,17 +302,105 @@ cisco-upgrade/
 
     - name: Print output
       ansible.builtin.debug:
-        var: precheck.stdout_lines</code></pre>
-      </a>
+        var: precheck.stdout_lines
+          
+        s</code></pre>
 
-      <a href="#close" id="box-test-connection" class="config-box">
+     <a href="#close" id="box-transfer" class="config-box">
         <span class="close-hint-text">👆 Click anywhere inside this box to hide it</span>
-        <h3 style="margin-top: 0; color: #0366d6;">playbooks/test_connection.yml</h3>
-        <pre><code>---
-- name: Test Cisco IOS connectivity
+        <h3 style="margin-top: 0; color: #0366d6;">playbooks/transfer-image-to-device.yml</h3>
+        <pre><code>
+---
+- name: Transfer IOS images to Cisco devices via SCP
   hosts: cisco_devices
   gather_facts: false
-  strategy: free
+  vars:
+    ansible_command_timeout: 900
 
   tasks:
-    - name: Verify SSH and privilege access
+    - name: Enable SCP server on Cisco IOS device
+      cisco.ios.ios_config:
+        lines:
+          - ip scp server enable
+
+    - name: Copy IOS image to device flash via SCP
+      ansible.netcommon.net_put:
+        src: "../images/{{ ios_image }}"
+        dest: "flash:/{{ ios_image }}"
+        protocol: scp
+
+    - name: Verify image exists in flash
+      cisco.ios.ios_command:
+        commands:
+          - "dir flash:{{ ios_image }}"
+      register: flash_output
+
+    - name: Display flash verification
+      ansible.builtin.debug:
+        var: flash_output.stdout_lines
+
+          </code></pre>
+    
+    <a href="#close" id="box-verify" class="config-box">
+        <span class="close-hint-text">👆 Click anywhere inside this box to hide it</span>
+        <h3 style="margin-top: 0; color: #0366d6;">playbooks/verify.yml</h3>
+        <pre><code>
+  ---
+- name: Verify Cisco IOS upgrades
+  hosts: cisco_devices
+  gather_facts: false
+
+  tasks:
+    - name: Check new IOS version and boot settings
+      cisco.ios.ios_command:
+        commands:
+          - show version | include Cisco IOS|System image|uptime|Configuration register
+          - show running-config | include boot
+      register: verification
+
+    - name: Display verification results
+      ansible.builtin.debug:
+        var: verification.stdout_lines       
+        
+        </code></pre>
+
+      <a href="#close" id="box-hosts" class="config-box">
+        <span class="close-hint-text">👆 Click anywhere inside this box to hide it</span>
+        <h3 style="margin-top: 0; color: #0366d6;">inventory/hosts.yml</h3>
+        <pre><code>
+
+          ---
+all:
+  children:
+    cisco_switches:
+      hosts:
+        switch2:
+          ansible_host: 192.168.20.20
+          ansible_network_os: cisco.ios.ios
+          ansible_user: admin
+          ansible_password: "{{ vault_password }}"
+          device_type: switch
+          ios_image: c2960s-universalk9-mz.122-55.SE13.bin
+          rollback_image: flash:/c2960s-universalk9-mz.122-53.SE1/c2960s-universalk9-mz.122-53.SE1.bin
+
+    cisco_routers:
+      hosts:
+        router2:
+          ansible_host: 192.168.10.3
+          ansible_network_os: cisco.ios.ios
+          ansible_user: admin
+          ansible_password: "{{ vault_password }}"
+          device_type: router
+          ios_image: c2900-universalk9-mz.SPA.155-3.M10.bin
+          rollback_image: flash0:c2900-universalk9-mz.SPA.154-3.M5.bin
+
+    cisco_devices:
+      children:
+        cisco_switches:
+        cisco_routers:
+      vars:
+        ansible_connection: ansible.netcommon.network_cli
+        ansible_become: true
+        ansible_become_method: enable
+        ansible_become_password: "{{ vault_enable_password }}"
+        </code></pre>
