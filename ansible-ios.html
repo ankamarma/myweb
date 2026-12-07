@@ -237,7 +237,7 @@ ansible-galaxy collection list
     <section>
       <h2>4. Full IOS Upgrade Sequence</h2>
       <p>
-        The following steps describe the complete upgrade workflow for Switch2 and Router2.
+        The following steps describe the complete upgrade workflow for Cisco Switch2 and Router2.
       </p>
 
       <div class="step">
@@ -260,14 +260,12 @@ ansible-playbook playbooks/precheck.yml --ask-vault-pass
       <div class="step">
         <h3>Step 2: Transfer IOS Images Using SCP</h3>
         <p>
-          Transfer the new IOS firmware images from the Ansible control machine to the Cisco devices using SCP.
+          Transfer the new IOS firmware images from the Ansible control machine to the Cisco devices using SCP. The images for the devices are downloaded and put in the images folder.
         </p>
         <pre>
 ansible-playbook playbooks/transfer-image-to-device.yml --ask-vault-pass
         </pre>
-        <p>
-          <strong>Estimated duration:</strong> 5–15 minutes, depending on network speed and image size.
-        </p>
+        
       </div>
 
       <div class="step">
