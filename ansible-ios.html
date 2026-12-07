@@ -219,17 +219,18 @@ ansible-playbook playbooks/verify.yml --ask-vault-pass
         Click any file below to jump to its YAML configuration at the bottom of the page.
       </p>
       <pre>
-ansible-ios/
+cisco-upgrade/
 │
 ├── playbooks/
 │   ├── <a href="#file-precheck" class="tree-link" onclick="openFile('file-precheck')">precheck.yml</a>
+│   ├── <a href="#file-test-connection" class="tree-link" onclick="openFile('file-test-connection')">test_connection.yml</a>
 │   ├── <a href="#file-transfer" class="tree-link" onclick="openFile('file-transfer')">transfer-image-to-device.yml</a>
 │   ├── <a href="#file-upgrade" class="tree-link" onclick="openFile('file-upgrade')">upgrade.yml</a>
 │   └── <a href="#file-verify" class="tree-link" onclick="openFile('file-verify')">verify.yml</a>
 │
 ├── <a href="#file-inventory" class="tree-link" onclick="openFile('file-inventory')">inventory/</a>
 ├── <a href="#file-group-vars" class="tree-link" onclick="openFile('file-group-vars')">group_vars/</a>
-└── files/
+└── images/
       </pre>
     </section>
 
@@ -261,5 +262,3 @@ ansible-ios/
           </span>
         </div>
         <div class="evidence-card">
-          <img src="sucessful-upgrade.PNG" alt="Successful Cisco IOS upgrade">
-          <p>4. Successful IOS Upgrade</p>
