@@ -82,60 +82,42 @@
 
     <section>
       <h2>3. Required Software and Dependencies</h2>
-      <p>
-        The following software and Python packages are required to run the Ansible automation.
-      </p>
-
-      <h3>Ansible Collections</h3>
       <table>
         <tr>
-          <th>Collection</th>
+          <th>Type</th>
+          <th>Name</th>
           <th>Version</th>
           <th>Purpose</th>
         </tr>
         <tr>
+          <td>Collection</td>
           <td>cisco.ios</td>
           <td>11.1.1</td>
-          <td>Cisco IOS commands, configuration and facts.</td>
+          <td>Cisco IOS commands, configuration, and facts</td>
         </tr>
         <tr>
+          <td>Collection</td>
           <td>ansible.netcommon</td>
           <td>8.2.0</td>
-          <td>Network CLI connections and file transfer support.</td>
+          <td>Network CLI connections and file transfer support</td>
         </tr>
         <tr>
+          <td>Collection</td>
           <td>ansible.utils</td>
           <td>6.0.0</td>
-          <td>Network parsing and IP filtering utilities.</td>
-        </tr>
-      </table>
-
-      <h3>Python Packages</h3>
-      <table>
-        <tr>
-          <th>Package</th>
-          <th>Version</th>
-          <th>Purpose</th>
+          <td>Network parsing and IP filtering utilities</td>
         </tr>
         <tr>
-          <td>ansible</td>
-          <td>13.1.0</td>
-          <td>Ansible automation platform.</td>
+          <td>Python</td>
+          <td>ansible / ansible-core</td>
+          <td>13.1.0 / 2.20.1</td>
+          <td>Ansible automation platform and execution engine</td>
         </tr>
         <tr>
-          <td>ansible-core</td>
-          <td>2.20.1</td>
-          <td>Core Ansible execution engine.</td>
-        </tr>
-        <tr>
-          <td>paramiko</td>
-          <td>4.0.0</td>
-          <td>SSH connectivity.</td>
-        </tr>
-        <tr>
-          <td>scp</td>
-          <td>0.15.0</td>
-          <td>SCP file transfer support.</td>
+          <td>Python</td>
+          <td>paramiko / scp</td>
+          <td>4.0.0 / 0.15.0</td>
+          <td>SSH connectivity and SCP file transfer support</td>
         </tr>
       </table>
 
@@ -289,3 +271,16 @@ ansible-ios/
         <li>Automated IOS version verification.</li>
       </ul>
       <div class="success">
+        <strong>Conclusion:</strong> Ansible provides a consistent and repeatable way to manage Cisco IOS upgrades, reducing manual work and simplifying network maintenance.
+      </div>
+    </section>
+
+  </div>
+
+  <footer>
+    <p>Cisco IOS Upgrade Automation | Ansible Network Automation Project</p>
+    <p>Documentation and Upgrade Evidence</p>
+  </footer>
+
+</body>
+</html>
