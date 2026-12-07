@@ -244,7 +244,8 @@ ansible-playbook playbooks/verify.yml --ask-vault-pass
       </p>
       <pre>
 cisco-upgrade/
-│
+├── backups/
+├── images/
 ├── playbooks/
 │   ├── <a href="#box-test-connection" class="tree-link">test_connection.yml</a>
 │   ├── <a href="#box-precheck" class="tree-link">precheck.yml</a>
@@ -255,7 +256,7 @@ cisco-upgrade/
 ├── <a href="#box-inventory" class="tree-link">inventory/</a>
         └── <a href="#box-hosts" class="tree-link">hosts.yml</a>
 ├── <a href="#box-group-vars" class="tree-link">group_vars/</a>
-└── images/
+         └── <a href="#box-vault" class="tree-link">vault.yml</a>
       </pre>
 
       <!-- Self-Contained Inline Configuration Boxes (Clicking on the box hides it instantly) -->
@@ -340,7 +341,99 @@ cisco-upgrade/
         var: flash_output.stdout_lines
 
           </code></pre>
-    
+
+   <a href="#close" id="box-upgrade" class="config-box">
+        <span class="close-hint-text">👆 Click anywhere inside this box to hide it</span>
+        <h3 style="margin-top: 0; color: #0366d6;">playbooks/upgrade.yml</h3>
+        <pre><code>
+        ---
+- name: Upgrade Cisco IOS firmware on switches and routers
+  hosts: cisco_devices
+  gather_facts: false
+
+  tasks:
+    - name: Verify target IOS image exists in flash
+      cisco.ios.ios_command:
+        commands:
+          - "dir flash:/{{ ios_image }}"
+      register: flash_check
+      failed_when: "'No such file' in flash_check.stdout[0] or 'Error opening' in flash_check.stdout[0]"
+
+    - name: Verify MD5 integrity of target IOS image
+      cisco.ios.ios_command:
+        commands:
+          - "verify /md5 flash:/{{ ios_image }}"
+      vars:
+        ansible_command_timeout: 300
+      register: md5_check
+      failed_when: "'Error' in md5_check.stdout[0] or 'Invalid' in md5_check.stdout[0]"
+
+    - name: Display MD5 verification result
+      ansible.builtin.debug:
+        msg: "{{ md5_check.stdout_lines[0][-1] }}"
+
+    - name: Configure boot system on Catalyst switch
+      cisco.ios.ios_config:
+        lines:
+          - "boot system flash:/{{ ios_image }};{{ rollback_image }}"
+        save_when: always
+      when: device_type == "switch"
+
+    - name: Configure boot system on Cisco router
+      cisco.ios.ios_config:
+        lines:
+          - "boot system flash:/{{ ios_image }}"
+          - "boot system {{ rollback_image }}"
+        before:
+          - no boot system
+        save_when: always
+      when: device_type == "router"
+
+    - name: Verify boot variables and configuration register before reload
+      cisco.ios.ios_command:
+        commands:
+          - show running-config | include boot
+          - show version | include Configuration register
+      register: pre_reload_status
+
+    - name: Display pre-reload boot configuration
+      ansible.builtin.debug:
+        var: pre_reload_status.stdout_lines
+
+    - name: Reload device to boot into new IOS image
+      cisco.ios.ios_command:
+        commands:
+          - command: reload
+            prompt: "Proceed with reload?"
+            answer: "\r"
+      vars:
+        ansible_command_timeout: 60
+
+    - name: Wait for device to reboot and SSH to come back online
+      ansible.builtin.wait_for:
+        host: "{{ ansible_host }}"
+        port: 22
+        delay: 120
+        timeout: 900
+      delegate_to: localhost
+
+    - name: Reset persistent SSH connection after reboot
+      ansible.builtin.meta: reset_connection
+
+    - name: Verify device booted into target IOS image
+      cisco.ios.ios_command:
+        commands:
+          - show version | include Cisco IOS|System image|uptime
+      register: post_upgrade_status
+
+    - name: Display post-upgrade IOS version
+      ansible.builtin.debug:
+        var: post_upgrade_status.stdout_lines
+
+          </code></pre>
+
+
+       
     <a href="#close" id="box-verify" class="config-box">
         <span class="close-hint-text">👆 Click anywhere inside this box to hide it</span>
         <h3 style="margin-top: 0; color: #0366d6;">playbooks/verify.yml</h3>
