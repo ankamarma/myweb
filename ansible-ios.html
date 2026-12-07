@@ -6,6 +6,7 @@
   <title>Cisco IOS Upgrade Project</title>
   <style>
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body { font-family: Arial, Helvetica, sans-serif; background: #f4f7fb; color: #333; margin: 0; line-height: 1.7; }
     header { background: #12345a; color: white; padding: 40px 20px; text-align: center; }
     header h1 { margin: 0; font-size: 30px; }
@@ -27,6 +28,17 @@
     .evidence-card img { width: 100%; height: auto; border-radius: 5px; margin-bottom: 10px; }
     .evidence-card p { font-weight: bold; color: #245b8f; }
     footer { background: #12345a; color: white; text-align: center; padding: 20px; margin-top: 40px; }
+
+    /* Clickable Tree Links */
+    .tree-link { color: #63b3ed; text-decoration: none; border-bottom: 1px dashed #63b3ed; }
+    .tree-link:hover { color: #90cdf4; border-bottom-style: solid; }
+
+    /* Collapsible YAML Blocks */
+    details.yaml-block { border: 1px solid #dce3eb; border-radius: 8px; margin-bottom: 14px; background: #f8fafc; overflow: hidden; }
+    details.yaml-block summary { padding: 12px 16px; font-family: monospace; font-size: 15px; font-weight: bold; color: #12345a; cursor: pointer; background: #eaf1f8; user-select: none; }
+    details.yaml-block summary:hover { background: #dce8f5; }
+    details.yaml-block pre { margin: 0; border-radius: 0; }
+
     @media (max-width: 600px) {
       header h1 { font-size: 23px; }
       section { padding: 17px; }
@@ -204,19 +216,19 @@ ansible-playbook playbooks/verify.yml --ask-vault-pass
     <section>
       <h2>5. Project Folder Structure</h2>
       <p>
-        The project is organized into separate playbooks, firmware files, configuration files, and evidence screenshots.
+        Click any file below to jump to its YAML configuration at the bottom of the page.
       </p>
       <pre>
 ansible-ios/
 │
 ├── playbooks/
-│   ├── precheck.yml
-│   ├── transfer-image-to-device.yml
-│   ├── upgrade.yml
-│   └── verify.yml
+│   ├── <a href="#file-precheck" class="tree-link" onclick="openFile('file-precheck')">precheck.yml</a>
+│   ├── <a href="#file-transfer" class="tree-link" onclick="openFile('file-transfer')">transfer-image-to-device.yml</a>
+│   ├── <a href="#file-upgrade" class="tree-link" onclick="openFile('file-upgrade')">upgrade.yml</a>
+│   └── <a href="#file-verify" class="tree-link" onclick="openFile('file-verify')">verify.yml</a>
 │
-├── inventory/
-├── group_vars/
+├── <a href="#file-inventory" class="tree-link" onclick="openFile('file-inventory')">inventory/</a>
+├── <a href="#file-group-vars" class="tree-link" onclick="openFile('file-group-vars')">group_vars/</a>
 └── files/
       </pre>
     </section>
@@ -251,36 +263,3 @@ ansible-ios/
         <div class="evidence-card">
           <img src="sucessful-upgrade.PNG" alt="Successful Cisco IOS upgrade">
           <p>4. Successful IOS Upgrade</p>
-          <span>
-            Evidence of the completed IOS upgrade and successful automation execution.
-          </span>
-        </div>
-      </div>
-    </section>
-
-    <section>
-      <h2>7. Final Result</h2>
-      <p>
-        The project automates the Cisco IOS upgrade process for one Cisco Catalyst 2960S switch and one Cisco 2900 series router.
-      </p>
-      <ul>
-        <li>Automated flash storage checks.</li>
-        <li>Automated IOS image transfers using SCP.</li>
-        <li>Automated primary and fallback boot configuration.</li>
-        <li>Automated device reload workflow.</li>
-        <li>Automated IOS version verification.</li>
-      </ul>
-      <div class="success">
-        <strong>Conclusion:</strong> Ansible provides a consistent and repeatable way to manage Cisco IOS upgrades, reducing manual work and simplifying network maintenance.
-      </div>
-    </section>
-
-  </div>
-
-  <footer>
-    <p>Cisco IOS Upgrade Automation | Ansible Network Automation Project</p>
-    <p>Documentation and Upgrade Evidence</p>
-  </footer>
-
-</body>
-</html>
