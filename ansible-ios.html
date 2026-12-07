@@ -315,53 +315,53 @@ cisco-upgrade/
          └── <a href="#box-vault" class="tree-link">vault.yml</a>
       </pre>
 
-    <section id="screenshots">
-      <h2>6. Project Evidence and Screenshots</h2>
+   <!-- Section 6 Gallery -->
+<section id="screenshots">
+  <h2>6. Project Evidence and Screenshots</h2>
+  <p>Click any image to enlarge it.</p>
 
-      <p>
-        Click any image to view it in full size.
-      </p>
+  <div class="gallery">
+    <div class="gallery-item">
+      <img src="ansible-ios/folder-files.PNG" alt="Project Folder Structure" onclick="openImage(this.src)">
+      <p>Project Folder Structure</p>
+    </div>
 
-      <div class="gallery">
+    <div class="gallery-item">
+      <img src="ansible-ios/precheck%20image.PNG" alt="Flash Space Precheck" onclick="openImage(this.src)">
+      <p>Flash Space Precheck</p>
+    </div>
 
-        <div class="gallery-item">
-          <img
-            src="ansible-ios/folder-files.PNG"
-            alt="Project Folder Structure"
-            onclick="openImage(this.src)"
-          >
-          <p>Project Folder Structure</p>
-        </div>
+    <div class="gallery-item">
+      <img src="ansible-ios/transfer%20image%20to%20device.PNG" alt="IOS Image Transfer" onclick="openImage(this.src)">
+      <p>IOS Image Transfer</p>
+    </div>
 
-        <div class="gallery-item">
-          <img
-            src="ansible-ios/precheck%20image.PNG"
-            alt="Flash Space Precheck"
-            onclick="openImage(this.src)"
-          >
-          <p>Flash Space Precheck</p>
-        </div>
+    <div class="gallery-item">
+      <img src="ansible-ios/sucessful-upgrade.PNG" alt="Successful IOS Upgrade" onclick="openImage(this.src)">
+      <p>Successful IOS Upgrade</p>
+    </div>
+  </div>
+</section>
 
-        <div class="gallery-item">
-          <img
-            src="ansible-ios/transfer%20image%20to%20device.PNG"
-            alt="IOS Image Transfer"
-            onclick="openImage(this.src)"
-          >
-          <p>IOS Image Transfer</p>
-        </div>
+<!-- Lightbox Container & Script (Place right before </body>) -->
+<div id="imageLightbox" class="lightbox" onclick="closeImage()">
+  <img id="lightboxImg" src="" alt="Enlarged Screenshot">
+</div>
 
-        <div class="gallery-item">
-          <img
-            src="ansible-ios/sucessful-upgrade.PNG"
-            alt="Successful IOS Upgrade"
-            onclick="openImage(this.src)"
-          >
-          <p>Successful IOS Upgrade</p>
-        </div>
+<script>
+  function openImage(src) {
+    document.getElementById("lightboxImg").src = src;
+    document.getElementById("imageLightbox").classList.add("active");
+  }
 
-      </div>
-    </section>
+  function closeImage() {
+    document.getElementById("imageLightbox").classList.remove("active");
+  }
+
+  document.addEventListener("keydown", function(e) {
+    if (e.key === "Escape") closeImage();
+  });
+</script>
 
 
 
